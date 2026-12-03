@@ -3,7 +3,8 @@
 Maquette vivante et parodique d'un assistant IA sous gouvernance européenne.
 Chaque clic déclenche une modale, chaque modale une confirmation, chaque confirmation une autre modale.
 
-- En ligne : **https://jeanne-claude-ai.eu** (miroir Firebase : https://jeanne-claude-ai.web.app)
+- En ligne : **https://jeanneclaude-ai.eu** (miroir Firebase : https://jeanne-claude-ai.web.app)
+- L'ancien domaine `jeanne-claude-ai.eu` redirige vers le nouveau : Chrome le prenait pour une imitation de claude.ai (« claude » + « ai ») et y affiche toujours un avertissement, ce qui est assez dans le thème.
 - Sur téléphone : écran « version mobile en cours d'étude d'impact », puis version mobile (volontairement) dégradée
 
 ## Lancer
@@ -43,7 +44,7 @@ Ajouter une chaîne : l'ajouter dans `src/i18n/en.json`, puis dans les autres fi
 ## Mesure d'audience
 
 Cloudflare Web Analytics (sans cookie, sans donnée personnelle), injecté uniquement dans le build de production (`vite.config.ts`).
-Tableau de bord : Cloudflare → Analytics → Web analytics → jeanne-claude-ai.eu.
+Tableau de bord : Cloudflare → Analytics → Web analytics → jeanneclaude-ai.eu.
 
 ## Déployer sur Firebase
 

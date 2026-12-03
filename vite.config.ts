@@ -17,7 +17,7 @@ const cloudflareAnalytics = (token: string): Plugin => ({
 })
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), cloudflareAnalytics('ba5fe0e30fdd474a8b74cd2d32772846')],
+  plugins: [react(), tailwindcss(), cloudflareAnalytics('6fae9a4679a145c39c7beb51d320c646')],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },

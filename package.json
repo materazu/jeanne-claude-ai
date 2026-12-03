@@ -5,7 +5,7 @@
   "description": "Jean(ne)-Claude-AI — a living parody of an AI assistant under EU governance",
   "author": "Supralab (https://supralab.fr)",
   "license": "MIT",
-  "homepage": "https://jeanne-claude-ai.eu",
+  "homepage": "https://jeanneclaude-ai.eu",
   "repository": {
     "type": "git",
     "url": "https://github.com/materazu/jeanne-claude-ai.git"
