@@ -1,0 +1,5 @@
+# Crawling permitted under Art. 6(1)(f) GDPR (legitimate interest of robots)
+User-agent: *
+Allow: /
+
+Sitemap: https://jeanne-claude-ai.eu/sitemap.xml
