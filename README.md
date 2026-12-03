@@ -3,7 +3,7 @@
 Maquette vivante et parodique d'un assistant IA sous gouvernance européenne.
 Chaque clic déclenche une modale, chaque modale une confirmation, chaque confirmation une autre modale.
 
-- En ligne : **https://jeanne-claude-ai.web.app** (bientôt **https://jeanne-claude-ai.eu**)
+- En ligne : **https://jeanne-claude-ai.eu** (miroir Firebase : https://jeanne-claude-ai.web.app)
 - Sur téléphone : écran « version mobile en cours d'étude d'impact », puis version mobile (volontairement) dégradée
 
 ## Lancer
@@ -56,3 +56,9 @@ npm run build && firebase deploy --only hosting
 ```
 
 Domaine personnalisé : console Firebase → Hosting → « Ajouter un domaine personnalisé », puis les enregistrements DNS indiqués chez le fournisseur DNS.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE). © 2026 Supralab.fr.
+
+Parodie : projet sans lien avec l'Union européenne, ses institutions ou un quelconque fournisseur d'IA.

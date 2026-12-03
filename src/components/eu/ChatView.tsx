@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { LANGUAGES, detectFlags, riskLevel } from '@/data'
 import { rich, useT, type TKey } from '@/i18n'
 import { feedback, submitPrompt } from '@/flows'
-import { isMobileNow, useIsMobile } from '@/lib/mobile'
+import { useIsMobile } from '@/lib/mobile'
 import { cn } from '@/lib/utils'
 import { eu, useEU, type Message } from '@/store'
 
@@ -41,15 +41,15 @@ export function AlertBanner() {
   return (
     <div className="flex min-h-[34px] shrink-0 items-start gap-2 border-b border-[#f1c6bd] bg-[#fbe4df] px-3 py-1.5 text-[12px] text-[#b42318] md:items-center md:py-1 md:text-[12.5px]">
       <FiAlertCircle className="size-5 shrink-0 fill-[#d92d20] text-white" />
-      <p className="min-w-0 flex-1 leading-tight md:flex-none">
+      <p className="min-w-0 flex-1 leading-tight xl:flex-initial">
         <b className="font-semibold">{t(`alert.${variant}.title` as TKey)}</b> {t(`alert.${variant}.body` as TKey)}{' '}
-        <button onClick={() => eu().openModal('governance')} className="text-eu underline md:hidden">
+        <button onClick={() => eu().openModal('governance')} className="text-eu underline xl:hidden">
           {t('alert.governance')}
         </button>
       </p>
       <button
         onClick={() => eu().openModal('governance')}
-        className="hidden shrink-0 rounded-sm border border-[#b9c3e3] bg-white/60 px-1.5 text-[11.5px] text-eu underline hover:bg-white md:block"
+        className="hidden shrink-0 rounded-sm border border-[#b9c3e3] bg-white/60 px-1.5 text-[11.5px] text-eu underline hover:bg-white xl:block"
       >
         {t('alert.governance')}
       </button>
@@ -221,8 +221,8 @@ function Composer() {
   }
 
   return (
-    <div className="rounded-lg border bg-white p-3 shadow-xs">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
+    <div className="@container rounded-lg border bg-white p-3 shadow-xs">
+      <div className="flex flex-col gap-2 @md:flex-row @md:items-start @md:gap-3">
         <div className="relative w-full flex-1">
           <textarea
             value={text}
@@ -237,7 +237,7 @@ function Composer() {
               }
             }}
             placeholder={t('composer.placeholder')}
-            className="w-full resize-none rounded-md border border-gray-300 px-2.5 pt-1.5 pb-5 text-[13px] sm:pb-1.5 outline-none placeholder:text-gray-400 placeholder:italic focus:border-eu focus:ring-2 focus:ring-eu/15"
+            className="w-full resize-none rounded-md border border-gray-300 px-2.5 pt-1.5 pb-5 text-[13px] @2xl:pb-1.5 outline-none placeholder:text-gray-400 placeholder:italic focus:border-eu focus:ring-2 focus:ring-eu/15"
           />
           <span className={cn('absolute right-2 bottom-2 text-[10px]', text.length > 250 ? 'text-red-600' : 'text-gray-400')}>
             {text.length}/280
@@ -246,7 +246,7 @@ function Composer() {
         <button
           onClick={submit}
           className={cn(
-            'flex h-9 shrink-0 items-center justify-center gap-2 self-end rounded-md px-3 text-[13px] font-medium transition sm:self-auto',
+            'flex h-9 shrink-0 items-center justify-center gap-2 self-end rounded-md px-3 text-[13px] font-medium transition @md:self-auto',
             ready ? 'bg-eu text-white hover:bg-eu-dark' : 'bg-[#8b8d93] text-white/90 hover:bg-[#7c7e84]',
           )}
         >
@@ -271,7 +271,7 @@ function Composer() {
 
       <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-[12px] text-gray-600">
         <span>{t('composer.remaining', { n: promptsLeft })}</span>
-        <span className="hidden sm:inline">·</span>
+        <span className="hidden @md:inline">·</span>
         <span>{t('composer.resets')}</span>
         <Tooltip>
           <TooltipTrigger>
@@ -365,9 +365,12 @@ export function ChatView() {
     const id = messages.at(-1)?.id
     const added = id !== lastId.current
     lastId.current = id
-    if (!isMobileNow()) scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' })
-    // Phones scroll the page itself: follow new messages only
-    else if (added) scroller.current?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const el = scroller.current
+    if (!el) return
+    // Desktop: the message list is its own scroll container
+    if (getComputedStyle(el).overflowY === 'auto') el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+    // Phones and portrait tablets scroll the page itself: follow new messages only
+    else if (added) el.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }, [messages])
 
   return (
@@ -403,7 +406,7 @@ export function ChatView() {
         </div>
       </div>
 
-      <div ref={scroller} className="thin-scroll mt-3 space-y-3 pb-3 md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-2">
+      <div ref={scroller} className="thin-scroll mt-3 space-y-3 pb-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2">
         {messages.map((m, i) => (
           <MessageRow key={m.id} m={m} prev={messages[i - 1]} />
         ))}

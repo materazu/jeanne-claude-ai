@@ -5,9 +5,12 @@ import { CookieBanner, Footer, showCookieBanner } from '@/components/eu/CookieBa
 import { ComplianceBar, Header } from '@/components/eu/Header'
 import { FloatingCards, RightPanel } from '@/components/eu/RightPanel'
 import { NAV, Sidebar } from '@/components/eu/Sidebar'
+import { provisionalNotice, provisionalReminder } from '@/components/eu/LanguageMenu'
 import { Drawer, MobileGate, MobileRibbon } from '@/components/eu/MobileGate'
+import { isProvisional } from '@/data'
 import { translate, useT } from '@/i18n'
 import { isMobileNow } from '@/lib/mobile'
+import { cn } from '@/lib/utils'
 import { ModalHost } from '@/components/modals/ModalHost'
 import { ArtifactsView, AuditView, CarbonView, ComplianceView, ProjectsView, SubsidiesView } from '@/components/views/Views'
 import { Toaster } from '@/components/ui/sonner'
@@ -79,6 +82,7 @@ export default function App() {
   const lang = useEU((s) => s.lang)
   const uiLang = useEU((s) => s.uiLang)
   const gate = useEU((s) => s.mobileGate)
+  const notices = useEU((s) => s.cards.export || s.cards.a11y)
   const prevView = useRef(view)
   const t = useT()
 
@@ -90,6 +94,8 @@ export default function App() {
       setTimeout(() => eu().set({ consentToast: true }), 1500),
       setTimeout(() => eu().setCard('export', true), 2300),
       setTimeout(() => eu().setCard('a11y', true), 3100),
+      // Browser detected a language whose translation is still provisional: it must be disclosed
+      setTimeout(() => isProvisional(eu().uiLang) && eu().modals.length === 0 && provisionalNotice(eu().uiLang), 4200),
     ]
     return () => timers.forEach(clearTimeout)
   }, [gate])
@@ -102,7 +108,12 @@ export default function App() {
     }, 30000)
     const interrupt = setInterval(() => {
       const { modals, mobileGate, drawer } = eu()
-      if (modals.length === 0 && !mobileGate && !drawer && !document.hidden) pick(isMobileNow() ? [...INTERRUPTIONS, postureCheck, postureCheck] : INTERRUPTIONS)()
+      if (modals.length > 0 || mobileGate || drawer || document.hidden) return
+      pick([
+        ...INTERRUPTIONS,
+        ...(isMobileNow() ? [postureCheck, postureCheck] : []),
+        ...(isProvisional(eu().uiLang) ? [provisionalReminder, provisionalReminder] : []),
+      ])()
     }, 80000)
     return () => {
       clearInterval(notif)
@@ -138,15 +149,15 @@ export default function App() {
 
   return (
     <TooltipProvider delayDuration={250}>
-      <div className="flex min-h-dvh flex-col bg-white text-gray-900 md:h-screen md:overflow-hidden">
+      <div className="flex min-h-dvh flex-col bg-white text-gray-900 lg:h-screen lg:overflow-hidden">
         <Header />
         <MobileRibbon />
         <ComplianceBar />
-        <div className="flex flex-1 md:min-h-0">
+        <div className="flex flex-1 lg:min-h-0">
           <Sidebar />
           <div className="flex min-w-0 flex-1 flex-col">
             <AlertBanner />
-            <div className="flex flex-1 md:min-h-0">
+            <div className="flex flex-1 lg:min-h-0">
               {view === 'chat' && <ChatView />}
               {view === 'projects' && <ProjectsView />}
               {view === 'artifacts' && <ArtifactsView />}
@@ -157,6 +168,8 @@ export default function App() {
               <RightPanel />
             </div>
           </div>
+          {/* Tablets (no right panel): a column reserved for the floating notices, so they never cover the chat */}
+          <div aria-hidden className={cn('hidden shrink-0 transition-[width] duration-300 md:block xl:hidden', notices ? 'w-[226px]' : 'w-0')} />
         </div>
         <CookieBanner />
         <Footer />

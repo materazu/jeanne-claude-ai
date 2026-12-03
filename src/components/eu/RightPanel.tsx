@@ -237,10 +237,10 @@ export function FloatingCards() {
   const t = useT()
 
   return (
-    // Phones: both cards stacked in one column (never overlapping). Desktop: positioned as in the mock-up.
-    <div className="pointer-events-none fixed top-[108px] right-2 z-[45] flex w-[200px] flex-col items-end gap-2 md:contents [&>*]:pointer-events-auto">
+    // Phones and tablets: both cards stacked in one column (never overlapping). Desktop: positioned as in the mock-up.
+    <div className="pointer-events-none fixed top-[108px] right-2 z-[45] flex w-[200px] flex-col items-end gap-2 md:top-[96px] md:right-2 md:w-[210px] xl:contents [&>*]:pointer-events-auto">
       {cards.export && (
-        <CardShell className="relative w-full md:fixed md:top-[118px] md:right-3 md:w-[210px]" onClose={closeExportCard}>
+        <CardShell className="relative w-full xl:fixed xl:top-[118px] xl:right-3 xl:w-[210px]" onClose={closeExportCard}>
           <h4 className="pr-5 text-[12.5px] font-semibold">{t('card.export.title')}</h4>
           <p className="mt-1.5 text-[10.5px] leading-snug text-gray-600">
             {t('card.export.text')}
@@ -252,7 +252,7 @@ export function FloatingCards() {
       )}
 
       {cards.a11y && (
-        <CardShell className="relative w-[175px] md:fixed md:right-3 md:bottom-[250px]" onClose={closeA11yCard}>
+        <CardShell className="relative w-[175px] xl:fixed xl:right-3 xl:bottom-[250px]" onClose={closeA11yCard}>
           <h4 className="pr-4 text-[11.5px] font-semibold text-eu">{t('card.a11y.title')}</h4>
           <div className="mt-2 flex gap-2">
             <MdOutlineAccessibilityNew className="size-9 shrink-0 rounded-full border-2 border-eu p-0.5 text-eu" />

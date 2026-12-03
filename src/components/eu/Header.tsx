@@ -36,7 +36,7 @@ export function Header() {
     })
 
   return (
-    <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 bg-eu px-2 text-white md:relative md:h-14 md:gap-4 md:px-4">
+    <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 bg-eu px-2 text-white lg:relative md:h-14 md:gap-4 md:px-4">
       <button className="rounded-md p-1.5 hover:bg-white/10 md:hidden" aria-label="Menu" onClick={() => eu().set({ drawer: 'nav' })}>
         <FiMenu className="size-6" />
       </button>

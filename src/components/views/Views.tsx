@@ -42,7 +42,7 @@ const AXIS = { fontSize: 11, fill: '#666' }
 function Page({ title, subtitle, actions, children }: { title: TKey; subtitle?: string; actions?: ReactNode; children: ReactNode }) {
   const t = useT()
   return (
-    <section className="thin-scroll min-w-0 flex-1 bg-[#fafbfd] px-3 pt-4 pb-10 md:overflow-y-auto md:px-5">
+    <section className="thin-scroll min-w-0 flex-1 bg-[#fafbfd] px-3 pt-4 pb-10 lg:overflow-y-auto md:px-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <h1 className="text-[19px] font-semibold text-gray-900">{t(title)}</h1>

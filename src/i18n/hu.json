@@ -165,6 +165,7 @@
  "card.a11y.button": "Akadálymentesítés beállításai",
  "card.lang.title": "Válasszon nyelvet",
  "card.lang.all": "Mind a 24 nyelv",
+ "card.lang.provisional": "* Ideiglenes fordítás, anyanyelvi lektorálásra vár",
  "cookie.title": "A Jean(ne)-Claude sütiket használ",
  "cookie.text": "Promptjait megosztjuk [412 megbízható szabályozói partnerrel] a megfelelés, az elszámoltathatóság, az átláthatóság, az alapvető jogok és a belső piac zavartalan működése érdekében.",
  "cookie.accept": "Szükséges sütik elfogadása",

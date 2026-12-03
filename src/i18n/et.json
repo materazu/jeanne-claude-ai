@@ -165,6 +165,7 @@
  "card.a11y.button": "Ava juurdepääsu seaded",
  "card.lang.title": "Valige keel",
  "card.lang.all": "Näita kõiki 24 keelt",
+ "card.lang.provisional": "* Ajutine tõlge, ootab emakeelse kõneleja ülevaatust",
  "cookie.title": "Jean(ne)-Claude kasutab küpsiseid",
  "cookie.text": "Jagame teie viipasid [412 usaldusväärse regulatiivpartneriga], et tagada vastavus, vastutus, läbipaistvus, põhiõigused ja siseturu sujuv toimimine.",
  "cookie.accept": "Nõustu vajalikega",

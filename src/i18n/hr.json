@@ -165,6 +165,7 @@
  "card.a11y.button": "Otvori postavke pristupačnosti",
  "card.lang.title": "Odaberite jezik",
  "card.lang.all": "Prikaži svih 24 jezika",
+ "card.lang.provisional": "* Privremeni prijevod, čeka provjeru izvornog govornika",
  "cookie.title": "Jean(ne)-Claude koristi kolačiće",
  "cookie.text": "Vaše upite dijelimo s [412 pouzdanih regulatornih partnera] radi osiguravanja sukladnosti, odgovornosti, transparentnosti, temeljnih prava i neometanog funkcioniranja unutarnjeg tržišta.",
  "cookie.accept": "Prihvati nužne",

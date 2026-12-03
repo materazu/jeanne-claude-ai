@@ -165,6 +165,7 @@
  "card.a11y.button": "Ouvrir les réglages d'accessibilité",
  "card.lang.title": "Choisissez votre langue",
  "card.lang.all": "Afficher les 24 langues",
+ "card.lang.provisional": "* Traduction provisoire, en attente de relecture par un locuteur natif",
  "cookie.title": "Jean(ne)-Claude utilise des cookies",
  "cookie.text": "Nous partageons vos prompts avec [412 partenaires réglementaires de confiance] afin de garantir la conformité, la responsabilité, la transparence, les droits fondamentaux et le bon fonctionnement du marché intérieur.",
  "cookie.accept": "Accepter l'essentiel",

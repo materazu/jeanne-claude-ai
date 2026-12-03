@@ -1,6 +1,14 @@
 import type { TKey } from '@/i18n'
 
-export type Lang = { code: string; flag: string; name: string; greeting: string; country: string }
+export type Lang = {
+  code: string
+  flag: string
+  name: string
+  greeting: string
+  country: string
+  /** Translation not yet reviewed by a native speaker (real disclaimer, dressed up as a parody one) */
+  provisional?: true
+}
 
 export const LANGUAGES: Lang[] = [
   { code: 'en', flag: 'GB', name: 'English', greeting: 'Hello', country: 'Ireland & Malta (mostly)' },
@@ -17,17 +25,19 @@ export const LANGUAGES: Lang[] = [
   { code: 'hu', flag: 'HU', name: 'Magyar', greeting: 'Jó napot', country: 'Magyarország' },
   { code: 'sv', flag: 'SE', name: 'Svenska', greeting: 'Hej', country: 'Sverige' },
   { code: 'da', flag: 'DK', name: 'Dansk', greeting: 'Goddag', country: 'Danmark' },
-  { code: 'fi', flag: 'FI', name: 'Suomi', greeting: 'Hyvää päivää', country: 'Suomi' },
+  { code: 'fi', flag: 'FI', name: 'Suomi', greeting: 'Hyvää päivää', country: 'Suomi', provisional: true },
   { code: 'sk', flag: 'SK', name: 'Slovenčina', greeting: 'Dobrý deň', country: 'Slovensko' },
   { code: 'sl', flag: 'SI', name: 'Slovenščina', greeting: 'Dober dan', country: 'Slovenija' },
   { code: 'hr', flag: 'HR', name: 'Hrvatski', greeting: 'Dobar dan', country: 'Hrvatska' },
   { code: 'bg', flag: 'BG', name: 'Български', greeting: 'Здравейте', country: 'България' },
-  { code: 'et', flag: 'EE', name: 'Eesti', greeting: 'Tere', country: 'Eesti' },
-  { code: 'lv', flag: 'LV', name: 'Latviešu', greeting: 'Labdien', country: 'Latvija' },
+  { code: 'et', flag: 'EE', name: 'Eesti', greeting: 'Tere', country: 'Eesti', provisional: true },
+  { code: 'lv', flag: 'LV', name: 'Latviešu', greeting: 'Labdien', country: 'Latvija', provisional: true },
   { code: 'lt', flag: 'LT', name: 'Lietuvių', greeting: 'Laba diena', country: 'Lietuva' },
-  { code: 'mt', flag: 'MT', name: 'Malti', greeting: 'Bonġu', country: 'Malta' },
-  { code: 'ga', flag: 'IE', name: 'Gaeilge', greeting: 'Dia duit', country: 'Éire' },
+  { code: 'mt', flag: 'MT', name: 'Malti', greeting: 'Bonġu', country: 'Malta', provisional: true },
+  { code: 'ga', flag: 'IE', name: 'Gaeilge', greeting: 'Dia duit', country: 'Éire', provisional: true },
 ]
+
+export const isProvisional = (code: string) => !!LANGUAGES.find((l) => l.code === code)?.provisional
 
 export const MEMBER_STATES = [
   ['AT', 'Austria'], ['BE', 'Belgium'], ['BG', 'Bulgaria'], ['HR', 'Croatia'], ['CY', 'Cyprus'],

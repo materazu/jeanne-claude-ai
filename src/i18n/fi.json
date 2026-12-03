@@ -165,6 +165,7 @@
  "card.a11y.button": "Avaa saavutettavuusasetukset",
  "card.lang.title": "Valitse kieli",
  "card.lang.all": "Näytä kaikki 24 kieltä",
+ "card.lang.provisional": "* Alustava käännös, odottaa äidinkielisen tarkistusta",
  "cookie.title": "Jean(ne)-Claude käyttää evästeitä",
  "cookie.text": "Jaamme kehotteesi [412 luotetun sääntelykumppanin] kanssa varmistaaksemme vaatimustenmukaisuuden, vastuuvelvollisuuden, avoimuuden, perusoikeudet ja sisämarkkinoiden moitteettoman toiminnan.",
  "cookie.accept": "Hyväksy välttämättömät",

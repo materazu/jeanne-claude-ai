@@ -44,9 +44,11 @@ export function LanguageMenu() {
             >
               <Flag code={l.flag} className="h-3 w-[17px]" />
               <span className="truncate">{l.name}</span>
+              {l.provisional && <span className="-ml-1 text-amber-600">*</span>}
             </button>
           ))}
         </div>
+        <p className="mt-1.5 text-[10px] leading-snug text-gray-500">{t('card.lang.provisional')}</p>
         <button
           onClick={() => {
             setOpen(false)
@@ -94,5 +96,72 @@ export function setLanguage(code: string) {
   eu().log(`Interface language changed to ${l.name}`, 'Reg. 1/1958 (language regime)')
   toast.success(translate(code, 'toast.langChanged', { greeting: l.greeting, name: l.name }), {
     description: translate(code, 'toast.langChanged.desc'),
+  })
+  if (l.provisional) setTimeout(() => provisionalNotice(code), 900)
+}
+
+/* ------------------------------------------------------------------ */
+/* Provisional translations (fi, et, lv, mt, ga): real disclaimer       */
+/* ------------------------------------------------------------------ */
+
+const issueUrl = (name: string) =>
+  `https://github.com/materazu/jeanne-claude-ai/issues/new?title=${encodeURIComponent(`Translation (${name}): `)}`
+
+const ReportLink = ({ name }: { name: string }) => (
+  <p className="mt-3 rounded-md border border-eu/20 bg-eu-sky/60 p-2.5 text-[12.5px]">
+    Native {name} speaker? Report a translation error{' '}
+    <a href={issueUrl(name)} target="_blank" rel="noopener" className="font-medium text-eu underline">
+      on GitHub
+    </a>
+    . This link is real, and faster than an EPSO competition.
+  </p>
+)
+
+/** Shown after switching to a language whose translation has not been reviewed by a native speaker */
+export function provisionalNotice(code: string) {
+  const l = LANGUAGES.find((x) => x.code === code)
+  if (!l?.provisional) return
+  eu().log(`Provisional language version displayed: ${l.name}`, 'Reg. 1/1958 (language regime)')
+  eu().confirm({
+    title: `Provisional language version: ${l.name}`,
+    icon: 'warning',
+    body: (
+      <>
+        The {l.name} version of this interface was produced under the provisional translation procedure. It has not yet been reviewed by a
+        native lawyer-linguist of the Union.
+        <br />
+        <br />
+        Review is scheduled for <b>Q3 2031</b>, subject to the recruitment of said lawyer-linguist (competition EPSO/AD/412/26: 1 post, 38,000
+        applicants). In case of discrepancy, the English version prevails.
+        <ReportLink name={l.name} />
+      </>
+    ),
+    checkbox: `I accept a provisional version of ${l.name}`,
+    confirmLabel: `Continue in ${l.name} (provisional)`,
+    cancelLabel: null,
+    onConfirm: () => eu().log(`Provisional version accepted: ${l.name}`, 'Reg. 1/1958 (language regime)'),
+  })
+}
+
+/** Periodic reminder for the infernal loop (only while a provisional language is active) */
+export function provisionalReminder() {
+  const l = LANGUAGES.find((x) => x.code === eu().uiLang)
+  if (!l?.provisional) return
+  const left = 38000 - Math.floor(Math.random() * 40) - 1
+  eu().confirm({
+    title: 'Reminder: provisional language version',
+    icon: 'clock',
+    body: (
+      <>
+        You are still using the provisional {l.name} version of this interface.
+        <br />
+        <br />
+        No lawyer-linguist has been recruited since your last reminder. Competition EPSO/AD/412/26 is progressing normally:{' '}
+        <b>{left.toLocaleString('en')} applicants</b> remaining.
+        <ReportLink name={l.name} />
+      </>
+    ),
+    confirmLabel: 'Noted (provisionally)',
+    cancelLabel: null,
   })
 }

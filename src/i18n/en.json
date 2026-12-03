@@ -165,6 +165,7 @@
  "card.a11y.button": "Open accessibility settings",
  "card.lang.title": "Choose your language",
  "card.lang.all": "Show all 24 languages",
+ "card.lang.provisional": "* Provisional translation, pending review by a native speaker",
  "cookie.title": "Jean(ne)-Claude uses cookies",
  "cookie.text": "We share your prompts with [412 trusted regulatory partners] to ensure compliance, accountability, transparency, fundamental rights and the smooth functioning of the internal market.",
  "cookie.accept": "Accept essential cookies",

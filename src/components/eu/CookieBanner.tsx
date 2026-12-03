@@ -95,26 +95,26 @@ export function CookieBanner() {
   }
 
   return (
-    // Phones: sticky at the bottom of the screen (about half of it, as announced)
-    <div className="sticky bottom-0 z-40 shrink-0 animate-slide-up md:relative">
-      <div key={shake} className={cn('relative bg-[#0e2e81] text-white shadow-[0_-10px_30px_rgba(0,0,0,0.25)] md:h-[172px]', shake && 'animate-shake')}>
-        <Stars size={150} color="rgba(248,211,71,0.08)" className="pointer-events-none absolute top-1 left-[640px] hidden md:block" />
+    // Phones and portrait tablets: sticky at the bottom of the screen (about half of it, as announced)
+    <div className="sticky bottom-0 z-40 shrink-0 animate-slide-up lg:relative">
+      <div key={shake} className={cn('relative bg-[#0e2e81] text-white shadow-[0_-10px_30px_rgba(0,0,0,0.25)] lg:h-[172px]', shake && 'animate-shake')}>
+        <Stars size={150} color="rgba(248,211,71,0.08)" className="pointer-events-none absolute top-1 left-[640px] hidden lg:block" />
         <Tooltip>
           <TooltipTrigger asChild>
             <img
               src={lady}
               alt="Compliance officer holding a cookie and Form A-38"
-              className="absolute bottom-full left-1 h-[92px] w-auto cursor-help md:bottom-0 md:left-3 md:h-[236px] select-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1.5deg]"
+              className="absolute bottom-full left-1 h-[92px] w-auto cursor-help lg:bottom-0 lg:left-3 lg:h-[236px] select-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1.5deg]"
               draggable={false}
             />
           </TooltipTrigger>
           <TooltipContent side="right">{t('cookie.lady.tip')}</TooltipContent>
         </Tooltip>
 
-        <div className="flex flex-col gap-3 p-4 md:h-full md:flex-row md:items-center md:gap-[70px] md:py-0 md:pr-0 md:pl-[260px]">
+        <div className="flex flex-col gap-3 p-4 lg:h-full lg:flex-row lg:items-center lg:gap-[70px] lg:py-0 lg:pr-0 lg:pl-[260px]">
           <div className="max-w-[470px]">
-            <h2 className="pr-7 text-[19px] font-semibold tracking-tight md:pr-0 md:text-[23px]">{t('cookie.title')}</h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-white/95 md:mt-2 md:text-[14.5px]">
+            <h2 className="pr-7 text-[19px] font-semibold tracking-tight lg:pr-0 lg:text-[23px]">{t('cookie.title')}</h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-white/95 lg:mt-2 lg:text-[14.5px]">
               {rich(t('cookie.text'), (txt) => (
                 <button className="underline decoration-white/40 underline-offset-2 hover:decoration-white" onClick={() => eu().openModal('cookieCustomize')}>
                   {txt}
@@ -123,7 +123,7 @@ export function CookieBanner() {
             </p>
           </div>
 
-          <div className="grid shrink-0 grid-cols-2 gap-2 md:flex md:w-[180px] md:flex-col md:gap-3">
+          <div className="grid shrink-0 grid-cols-2 gap-2 lg:flex lg:w-[180px] lg:flex-col lg:gap-3">
             <button onClick={accept} className="col-span-2 rounded-[3px] bg-eu-yellow py-2 text-[13.5px] font-semibold text-[#1b2a55] shadow hover:brightness-105">
               {t('cookie.accept')}
             </button>
@@ -137,7 +137,7 @@ export function CookieBanner() {
 
           <button
             onClick={close}
-            className="absolute top-3.5 right-3 text-white/90 hover:text-white md:static md:-ml-10 md:self-start md:pt-5"
+            className="absolute top-3.5 right-3 text-white/90 hover:text-white lg:static lg:-ml-10 lg:self-start lg:pt-5"
             aria-label="Close cookie banner"
           >
             <FiX className="size-5" />
