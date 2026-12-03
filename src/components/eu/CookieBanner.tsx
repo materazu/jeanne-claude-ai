@@ -1,4 +1,4 @@
-import { FiCheck, FiX } from 'react-icons/fi'
+import { FiCheck, FiGithub, FiX } from 'react-icons/fi'
 import { toast } from 'sonner'
 import lady from '@/assets/cookie-eu-640.png'
 import { Stars } from './EuLogo'
@@ -203,6 +203,20 @@ export function Footer() {
               </button>
             </span>
           ))}
+          <span className="hidden xl:inline">·</span>
+          <a href="https://supralab.fr" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">
+            Supralab.fr
+          </a>
+          <a
+            href="https://github.com/materazu/jeanne-claude-ai"
+            target="_blank"
+            rel="noopener"
+            aria-label="Source code on GitHub"
+            title="Source code on GitHub"
+            className="hover:text-white"
+          >
+            <FiGithub />
+          </a>
         </div>
       </div>
     </footer>

@@ -14,6 +14,8 @@ npm run dev      # http://localhost:5173
 npm run build    # → dist/
 ```
 
+Réalisé par **[Supralab.fr](https://supralab.fr)** · code source : [github.com/materazu/jeanne-claude-ai](https://github.com/materazu/jeanne-claude-ai)
+
 ## Stack
 
 React 19 + Vite · Tailwind v4 + shadcn/ui (Radix) · react-icons · recharts · zustand · sonner · country-flag-icons
@@ -37,6 +39,11 @@ Langue initiale : préfixe d'URL (`/de-de/…`) → choix mémorisé (localStora
 L'écran principal est traduit dans les 24 langues ; les modales juridiques restent « authentiques en anglais uniquement ».
 
 Ajouter une chaîne : l'ajouter dans `src/i18n/en.json`, puis dans les autres fichiers (repli automatique sur l'anglais).
+
+## Mesure d'audience
+
+Cloudflare Web Analytics (sans cookie, sans donnée personnelle), injecté uniquement dans le build de production (`vite.config.ts`).
+Tableau de bord : Cloudflare → Analytics → Web analytics → jeanne-claude-ai.eu.
 
 ## Déployer sur Firebase
 

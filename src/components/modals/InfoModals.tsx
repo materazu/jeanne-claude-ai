@@ -124,6 +124,7 @@ export function LegalModal({ id, doc = 'terms', title }: { id: number; doc?: str
         const el = e.currentTarget
         if (el.scrollTop + el.clientHeight >= el.scrollHeight - 8) setBottom(true)
       }} className="thin-scroll max-h-[50vh] space-y-3 overflow-y-auto rounded-md border bg-[#fcfcfa] p-4 font-serif text-[13px] text-gray-800">
+        {doc === 'legal' && page === 1 && <RealNotice />}
         {Array.from({ length: 14 }, (_, i) => {
           const n = (page - 1) * 14 + i + 1
           return (
@@ -135,6 +136,34 @@ export function LegalModal({ id, doc = 'terms', title }: { id: number; doc?: str
         <p className="text-center text-[11px] text-muted-foreground italic">— end of page {page} —</p>
       </div>
     </EuDialog>
+  )
+}
+
+/** The only non-parodic content of the site */
+function RealNotice() {
+  const link = 'text-eu underline underline-offset-2'
+  return (
+    <div className="rounded-md border border-eu/25 bg-eu-sky/50 p-3 font-sans text-[12.5px] leading-relaxed text-gray-800">
+      <p className="mb-1 font-semibold text-eu">Real information (no parody in this box, we promise)</p>
+      <p>
+        Jean(ne)-Claude-AI is a parody. It is not affiliated with, endorsed by or connected to the European Union, its institutions or any AI provider.
+      </p>
+      <p className="mt-1.5">
+        Designed and built by{' '}
+        <a href="https://supralab.fr" target="_blank" rel="noopener" className={link}>
+          Supralab.fr
+        </a>
+        . Source code:{' '}
+        <a href="https://github.com/materazu/jeanne-claude-ai" target="_blank" rel="noopener" className={link}>
+          github.com/materazu/jeanne-claude-ai
+        </a>
+        .
+      </p>
+      <p className="mt-1.5">
+        Hosting: Firebase Hosting (Google). Audience measurement: Cloudflare Web Analytics, without cookies or personal data. Nothing you type is sent
+        anywhere: prompts never leave your browser.
+      </p>
+    </div>
   )
 }
 
